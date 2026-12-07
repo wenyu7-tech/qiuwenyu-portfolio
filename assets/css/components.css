@@ -1,0 +1,42 @@
+/* Component-library case study, Figma 96:48893 / 96:49148. */
+.components-page .project-title-row { flex-wrap: wrap; gap: 20px; }
+.components-page .project-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.components-page .project-icon img { width: 100%; height: 100%; inset: 0; }
+.components-page .section-description { margin-bottom: 20px; font-size: 14px; line-height: 22px; }
+.component-pains { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.component-pains .recap-card h3 { padding: 12px; font-size: 16px; line-height: 22px; }
+.component-pains .recap-card p { padding: 12px; color: var(--case-muted); font-size: 14px; line-height: 22px; }
+.component-benefits { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.component-benefits.results { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.component-benefits .plan-card { text-align: center; }
+.component-benefits .plan-card h3 { display: block; padding: 0; font-size: 16px; line-height: 22px; }
+.component-benefits .plan-card p { margin-top: 16px; font-size: 14px; line-height: 22px; font-weight: 500; }
+.components-page #process > .case-heading { margin-bottom: 40px; }
+.component-process { display: grid; gap: 40px; }
+.component-step { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding-left: 30px; scroll-margin-top: 100px; }
+.component-step h3 { font: 600 18px/1.5 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.component-step p { font-size: 14px; line-height: 22px; }
+.component-retrospective { display: grid; gap: 40px; padding: 30px; border: 1px solid var(--case-border); border-radius: 16px; background: var(--case-fill); }
+.component-retrospective article { display: grid; gap: 16px; border-left: 2px solid #c9cdd4; padding-left: 16px; }
+.components-page.dark-theme .component-retrospective article { border-color: #5f5f60; }
+.component-retrospective h3 { font: 400 14px/1.5 'FZZhengHeiS-EB-GB', sans-serif; }
+.component-retrospective p, .component-retrospective li { color: var(--case-muted); font-size: 14px; line-height: 22px; font-weight: 500; }
+.component-retrospective ul, .component-retrospective ol { margin: 0; padding-left: 21px; }
+.component-retrospective ol { margin-top: 22px; }
+.components-page .case-related .card:first-child { border-color: #c9cdd4; }
+.components-page.dark-theme .case-related .card:first-child { border-color: #5f5f60; }
+.components-page .case-related .tag-group > span { font-weight: 500; }
+.components-page.dark-theme .case-related .tag-group > span,
+.components-page.dark-theme .case-related .card-arrow { color: var(--case-text); }
+@media (max-width: 1200px) {
+  .component-pains { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .component-benefits, .component-benefits.results { grid-template-columns: 1fr; }
+}
+@media (max-width: 979.98px) {
+  .components-page .project-title-row { gap: 12px; }
+  .component-step { padding-left: 0; }
+  .component-retrospective { padding: 20px; }
+}
+@media (max-width: 480px) {
+  .component-pains { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,36 @@
+/* Figma 157:23080 / 148:22541. One column on mobile; two, three or four on desktop. */
+.portfolio-page .featured .section-heading { margin-bottom: 30px; }
+.portfolio-page .featured .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+.portfolio-page .featured .media { aspect-ratio: 410.6667 / 270; }
+.portfolio-page .featured .card-body { min-height: 200px; padding: 16px 32px 20px; }
+.portfolio-page .featured .card h3 { margin-bottom: 16px; }
+.portfolio-page .featured .tag-row { margin-top: 16px; }
+.portfolio-page .featured .card[href*="apaas.html"] .tag-row { flex-wrap: nowrap; gap: 16px; }
+.portfolio-page .featured .card[href*="apaas.html"] .tag-group { flex: 1 1 0; min-width: 0; max-width: none; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.portfolio-page .featured .card-arrow { color: #1d2129; }
+.portfolio-page:not(.dark-theme) .featured .card:hover .card-arrow { color: #576af7; }
+.portfolio-page .featured .tag-group span { font-weight: 500; }
+.portfolio-page.dark-theme .featured .tag-group span,
+.portfolio-page.dark-theme .featured .card-arrow { color: rgba(255,255,255,.9); }
+.portfolio-page .featured .card:nth-child(2) { border-color: #c9cdd4; }
+.portfolio-page.dark-theme .featured .card:nth-child(2) { border-color: #5f5f60; }
+@media (width > 1600px) {
+  .portfolio-page .featured .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1279.98px) {
+  .portfolio-page .featured .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 979.98px) {
+  .portfolio-page .featured { padding-inline: var(--mobile-gutter); }
+  .portfolio-page .featured .cards { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-page .featured .card-body { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .portfolio-page .featured .cards { gap: 20px 12px; }
+  .portfolio-page .featured .card { border-radius: 12px; }
+  .portfolio-page .featured .card h3 { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
+  .portfolio-page .featured .card p { font-size: 14px; line-height: 22px; }
+  .portfolio-page .featured .tag-row { gap: 8px; }
+  .portfolio-page .featured .tag-group { flex-wrap: wrap; gap: 4px; }
+  .portfolio-page .featured .tag-group span { font-size: 12px; line-height: 20px; min-height: 26px; padding: 2px 8px; }
+}

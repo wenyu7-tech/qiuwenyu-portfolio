@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+test-results/
+.workbuddy/
+
+# 本地维护资料，不发布到仓库
+tools/
+docs/
+scripts/
+tests/

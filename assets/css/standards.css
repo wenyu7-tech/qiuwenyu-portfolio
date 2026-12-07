@@ -1,0 +1,30 @@
+/* Message and title standards, Figma 96:48990 / 96:49092. */
+.standards-page .project-title-row { flex-wrap: wrap; gap: 20px; }
+.standards-page .project-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.standards-page .project-title-row h1 { text-wrap: balance; }
+.standards-page .project-title-part { display: inline-block; }
+.standards-background { display: grid; gap: 20px; }
+.standards-background p, .standards-step p { font-size: 14px; line-height: 22px; }
+.standards-visual { overflow: hidden; border-radius: 16px; }
+.standards-goal { scroll-margin-top: 100px; }
+.standards-goal p { font: 400 16px/22px 'FZZhengHeiS-EB-GB', sans-serif; text-align: center; }
+.standards-page #process > .case-heading { margin-bottom: 40px; }
+.standards-process { display: grid; gap: 40px; }
+.standards-step { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding-left: 30px; scroll-margin-top: 100px; }
+.standards-step h3 { font: 600 18px/1.5 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.standards-values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.standards-values .plan-card { text-align: center; }
+.standards-values .plan-card h3 { display: block; padding: 0; font-size: 16px; line-height: 22px; }
+.standards-values .plan-card p { margin-top: 16px; font-size: 14px; line-height: 22px; font-weight: 500; }
+.standards-page .case-related .card:first-child { border-color: #c9cdd4; }
+.standards-page.dark-theme .case-related .card:first-child { border-color: #5f5f60; }
+.standards-page .case-related .tag-group > span { font-weight: 500; }
+.standards-page.dark-theme .case-related .tag-group > span,
+.standards-page.dark-theme .case-related .card-arrow { color: var(--case-text); }
+@media (max-width: 1200px) {
+  .standards-values { grid-template-columns: 1fr; }
+}
+@media (max-width: 979.98px) {
+  .standards-page .project-title-row { gap: 12px; }
+  .standards-step { padding-left: 0; }
+}

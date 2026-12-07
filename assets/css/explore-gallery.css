@@ -1,0 +1,166 @@
+/* Keep the existing moving strip, hover pause, tilt and zoom interaction. */
+.marquee-tile.tile-1 { transform: rotate(-3.5deg); }
+.marquee-tile.tile-2 { transform: rotate(2.8deg); }
+.marquee-tile.tile-3 { transform: rotate(-2deg); }
+.marquee-tile.tile-4 { transform: rotate(3.2deg); }
+.marquee-tile:hover { transform: rotate(0) scale(1.06); }
+.marquee-tile span {
+  inset: auto 14px 14px; padding: 8px 12px; border-radius: 8px;
+  background: #1e2274; font-size: clamp(12px, 1.23vw, 16px); line-height: 16px;
+  text-align: left; white-space: nowrap; backdrop-filter: none;
+}
+.marquee-tile[data-explore="idol"] span { background: #0086ff; }
+.marquee-tile[data-explore="ai"] span { background: #0b1828; }
+.marquee-tile[data-explore="illustration"] span { background: #1c36e6; }
+.marquee-viewport:has(.marquee-tile:focus-visible) .marquee-track,
+body.has-more-dialog .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-1 * var(--marquee-cycle, 50%))); } }
+
+.more-dialog {
+  --modal-bg: #fff; --modal-text: #1d2129; --modal-muted: #4e5969;
+  --modal-border: #e5e6eb; --modal-fill: #f2f3f5; --modal-accent: #6279ff;
+  position: fixed; inset: 0; width: 800px; max-width: 800px; height: 600px; max-height: 600px;
+  margin: auto; padding: 0; border: 0; border-radius: 16px;
+  overflow: hidden; background: var(--modal-bg); color: var(--modal-text);
+  color-scheme: light; text-align: left;
+  box-shadow: 0 32px 90px rgba(8, 18, 58, .4);
+}
+.more-dialog::backdrop { background: rgba(7, 13, 34, .62); backdrop-filter: blur(5px); }
+.more-dialog[open] { display: flex; flex-direction: column; }
+body.dark-theme .more-dialog {
+  --modal-bg: #2a2a2b; --modal-text: rgba(255,255,255,.9); --modal-muted: rgba(255,255,255,.7);
+  --modal-border: #484849; --modal-fill: rgba(255,255,255,.08); --modal-accent: #576bea;
+  color-scheme: dark;
+}
+.more-dialog-header {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; align-items: center;
+  flex: 0 0 auto; min-height: 53px; padding: 12px 20px; gap: 12px;
+  border-bottom: 1px solid var(--modal-border); background: var(--modal-bg);
+}
+.more-dialog .more-dialog-title {
+  margin: 0; font: 600 16px/28px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  letter-spacing: 0; text-align: center; color: var(--modal-text);
+}
+.more-dialog .more-dialog-close {
+  position: relative; z-index: 2; inset: auto; width: 32px; height: 32px; margin: -8px;
+  display: grid; place-items: center; border: 0; border-radius: 6px;
+  padding: 8px; background: transparent; cursor: pointer;
+}
+.more-dialog-close img { display: block; width: 16px; height: 16px; }
+body.dark-theme .more-dialog-close img { filter: brightness(0) invert(.7); }
+.more-dialog .more-dialog-close:hover { background: var(--modal-fill); }
+.more-dialog button:focus-visible, .more-dialog a:focus-visible {
+  outline: 2px solid var(--modal-accent); outline-offset: 2px;
+}
+.more-dialog > .more-dialog-body {
+  flex: 1 1 auto; min-height: 0; width: 100%; padding: 24px 20px 60px;
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scrollbar-color: var(--modal-border) transparent;
+}
+.more-dialog-body:focus-visible { outline: none; }
+.more-dialog > .more-dialog-body.has-image-preview { overflow: hidden; }
+.more-modal-flow { display: flex; flex-direction: column; align-items: stretch; gap: 16px; min-width: 0; }
+.more-modal-ip { gap: 12px; }
+.more-dialog p { margin: 0; color: var(--modal-text); font-size: 14px; line-height: 1.8; }
+.more-dialog strong { font-weight: 600; }
+.more-dialog .more-modal-heading {
+  display: flex; align-items: center; gap: 4px; margin: 0;
+  font: 600 16px/28px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: var(--modal-text); scroll-margin-top: 20px;
+}
+.more-modal-heading::before { content: ''; width: 3px; height: 12px; flex: 0 0 3px; border-radius: 12px; background: var(--modal-accent); }
+.more-modal-figure { width: 100%; flex-shrink: 0; margin: 0; border: 1px solid var(--modal-border); border-radius: 8px; overflow: hidden; }
+.more-modal-figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.more-modal-figure img[role="button"] { cursor: zoom-in; }
+.more-modal-figure img[role="button"]:focus-visible { outline: 3px solid var(--modal-accent); outline-offset: -3px; }
+.more-ai-layout { display: grid; grid-template-columns: minmax(0, 1fr) 160px; align-items: start; gap: 20px; }
+.more-ai-layout .more-modal-figure { border-radius: 0; }
+.more-modal-toc { position: sticky; top: 0; max-height: 470px; overflow-y: auto; scrollbar-width: thin; }
+.more-modal-toc nav { display: flex; flex-direction: column; }
+.more-modal-toc a { position: relative; padding: 3px 0 3px 16px; font-size: 14px; line-height: 22px; color: var(--modal-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.more-modal-toc a:hover, .more-modal-toc a.is-active { color: var(--modal-accent); }
+.more-modal-toc a.is-active::before { content: ''; position: absolute; left: 0; top: 4px; width: 3px; height: 20px; border-radius: 0 6px 6px 0; background: var(--modal-accent); }
+.more-toc-toggle { display: none; }
+.more-alice-video { display: block; width: 100%; aspect-ratio: 580 / 326; flex-shrink: 0; border: 1px solid var(--modal-border); border-radius: 8px; background: #0b1828; }
+.more-alice-audio { display: flex; align-items: center; justify-content: center; min-height: 79px; padding: 12px; border: 1px solid var(--modal-border); border-radius: 8px; background: var(--modal-fill); }
+.more-alice-audio audio { display: block; width: 100%; min-width: 0; height: 54px; }
+.more-table-scroll { width: 100%; overflow-x: auto; }
+.more-tools-table { width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--modal-text); font-size: 14px; line-height: 22px; }
+.more-tools-table col:nth-child(1) { width: 24.14%; }
+.more-tools-table col:nth-child(2) { width: 25.86%; }
+.more-tools-table th, .more-tools-table td { padding: 9px 16px 10px; border-bottom: 1px solid var(--modal-border); text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+.more-tools-table th { background: var(--modal-fill); font-weight: 500; }
+.more-tools-table p { font-size: inherit; line-height: 22px; }
+.more-tool-name { display: flex; align-items: center; gap: 4px; }
+.more-tool-icon { display: block; width: 32px; height: 32px; flex: 0 0 32px; object-fit: cover; border: .5px solid var(--modal-border); border-radius: 6px; }
+.more-modal-reflection { display: flex; flex-direction: column; gap: 16px; padding-left: 16px; border-left: 2px solid var(--modal-border); }
+.more-modal-reflection h4 { margin: 0; font-size: 16px; line-height: 28px; font-weight: 600; }
+.more-modal-reflection p { color: var(--modal-muted); line-height: 22px; }
+.more-modal-reflection .more-modal-figure { border-radius: 4px; }
+body.has-more-dialog .main { overflow-y: hidden; }
+@media (max-width: 799.98px) {
+  .more-dialog { --more-toc-space: calc(53px + env(safe-area-inset-bottom, 0px)); width: 90vw; max-width: 90vw; }
+  .more-ai-layout { grid-template-columns: minmax(0, 1fr); }
+  .more-dialog > .more-dialog-body:has(.more-ai-layout) {
+    padding-bottom: calc(60px + var(--more-toc-space));
+    scroll-padding-bottom: calc(16px + var(--more-toc-space));
+  }
+  /* The positioned dialog is the containing block, outside the article's
+     scrolling area, so this directory stays at the modal bottom. */
+  .more-dialog .more-modal-toc {
+    position: absolute; inset: auto 0 0; z-index: 3;
+    display: flex; flex-direction: column; max-height: min(70%, calc(100% - 101px));
+    padding: 0 20px env(safe-area-inset-bottom, 0px); overflow: hidden;
+    background: var(--modal-bg); border-top: 1px solid var(--modal-border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, .06);
+  }
+  .more-toc-toggle {
+    display: flex; align-items: center; justify-content: space-between; order: 1; flex: 0 0 auto;
+    width: 100%; min-height: 52px; padding: 15px 0; border: 0; background: none;
+    color: var(--modal-text); font-size: 14px; line-height: 22px; cursor: pointer;
+  }
+  .more-modal-toc nav { display: none; min-height: 0; padding-block: 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .more-modal-toc.is-open nav { display: flex; }
+  .more-modal-toc.is-open .more-toc-toggle { border-top: 1px solid var(--modal-border); }
+  .more-modal-toc a { flex-shrink: 0; padding-block: 9px; white-space: normal; overflow-wrap: anywhere; }
+  .more-modal-toc a.is-active::before { top: 9px; }
+  .more-tools-table th, .more-tools-table td { padding-inline: 6px; font-size: 12px; }
+  .more-tool-name { flex-direction: column; align-items: flex-start; }
+}
+@media (max-height: 599.98px) {
+  .more-dialog { height: 80dvh; max-height: 80dvh; }
+  .more-modal-toc { max-height: calc(80dvh - 101px); }
+}
+/* A static grid keeps every unique project reachable on small screens and
+   when visitors choose reduced motion. Normal larger-screen motion is unchanged. */
+@media (max-width: 599.98px), (prefers-reduced-motion: reduce) {
+  .more-work { position: relative; top: auto; min-height: 0; }
+  .more-cover { transform: none; }
+  .marquee-viewport { margin-top: 60px; overflow: visible; }
+  .marquee-track {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; gap: 24px; padding-block: 0 100px;
+    animation: none; transform: none;
+  }
+  .marquee-track .marquee-tile,
+  .marquee-track .marquee-tile:hover {
+    container-type: inline-size; width: 100%; min-width: 0; aspect-ratio: 1;
+    border: 0; border-radius: 16px; box-shadow: none;
+    transform: none; transition: none;
+  }
+  .marquee-tile[aria-hidden="true"] { display: none; }
+  .marquee-tile span {
+    inset: auto 5.385% 5.385%;
+    padding: clamp(6px, 3.077cqw, 8px) clamp(7px, 4.615cqw, 12px);
+    border-radius: clamp(4px, 3.077cqw, 8px);
+    font-size: clamp(12px, 6.154cqw, 16px); line-height: 1.2;
+    white-space: normal; text-wrap: balance;
+  }
+}
+@media (max-width: 599.98px) {
+  .more-head { display: flex; gap: 18px; padding-top: 100px; }
+  .more-head h2 { margin-bottom: 0; font-size: clamp(28px, 6.712vw, 40px); }
+}
+@media (min-width: 980px) and (prefers-reduced-motion: reduce) {
+  .marquee-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

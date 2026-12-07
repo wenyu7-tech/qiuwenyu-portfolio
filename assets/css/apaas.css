@@ -1,0 +1,78 @@
+/* aPaaS-specific content from Figma 96:48834 / 96:48775. */
+.apaas-page .project-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.apaas-page .project-title-row { flex-wrap: wrap; }
+.apaas-icon .logo-layer { position: absolute; line-height: 0; }
+.apaas-icon .logo-layer img { position: static; width: 100%; height: 100%; vertical-align: top; }
+.apaas-icon .shell { inset: 15.63% 2.09% 15.62% 2.08%; }
+.apaas-icon .badge { inset: 63.54% 0 9.38% 68.75%; }
+.apaas-icon .badge-detail { inset: 73.17% 11.55% 19.01% 80.3%; }
+.apaas-icon .code { inset: 42.71% 29.17% 35.03% 27.08%; }
+.apaas-page .case-intro { margin-bottom: 20px; font-size: 14px; line-height: 22px; }
+.business-grid, .results-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.business-card, .result-card { min-width: 0; overflow: hidden; border: 1px solid var(--case-border); border-radius: 16px; background: var(--case-fill); }
+.business-card h3, .result-card header { padding: 16px 24px; background: var(--case-fill-2); border-bottom: 1px solid var(--case-border); text-align: center; }
+.business-card h3, .result-card h3 { font: 400 16px/22px 'FZZhengHeiS-EB-GB', sans-serif; color: var(--case-primary); }
+.business-body { display: flex; flex-direction: column; gap: 32px; padding: 24px; }
+.business-body h4 { position: relative; margin: 0 0 4px; padding-left: 8px; font-size: 14px; line-height: 22px; font-weight: 500; }
+.business-body h4::before { content: ''; position: absolute; left: 0; top: 5px; width: 2px; height: 12px; border-radius: 12px; background: var(--case-accent); }
+.business-body ul { margin: 0; padding-left: 20px; font-size: 12px; line-height: 20px; font-weight: 500; color: var(--case-caption); }
+.apaas-page .plan-card a { display: flex; }
+.apaas-page .plan-card a > span:first-child { flex: 0 0 52px; }
+.apaas-page .plan-card a > span:last-child { min-width: 0; }
+.result-card { display: flex; flex-direction: column; }
+.result-card header { min-height: 105px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.result-card header p { font-size: 12px; font-weight: 500; line-height: 20px; color: var(--case-caption); }
+.result-body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; min-height: 420px; padding: 20px; }
+.result-body > p { width: 100%; color: var(--case-muted); font-size: 12px; font-weight: 500; line-height: 20px; text-align: center; }
+.satisfaction-chart, .coverage-chart { position: relative; flex: 0 0 300px; width: 240px; height: 300px; font-size: 12px; font-weight: 500; line-height: 20px; }
+.chart-axis-label { position: absolute; top: 0; left: 0; color: var(--case-caption); }
+.chart-legend { position: absolute; top: 0; right: 0; display: grid; gap: 4px; color: var(--case-caption); font-size: 12px; line-height: 20px; }
+.chart-legend > span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.chart-legend i { width: 12px; height: 12px; border-radius: 2px; }
+.chart-legend b { color: var(--case-text); font-weight: 500; }
+.chart-legend .before, .bar.before { background: #a2b7fe; }
+.chart-legend .after, .bar.after { background: #3b40f2; }
+.chart-y-axis, .chart-x-axis { position: absolute; left: 39px; top: 275px; height: 5.774px; transform: translateY(-50%); }
+.chart-y-axis { width: 232px; transform-origin: 0 50%; transform: translateY(-50%) rotate(-90deg); }
+.chart-x-axis { width: 167px; }
+.chart-y-axis img, .chart-x-axis img { width: 100%; height: 100%; }
+.tick { position: absolute; color: var(--case-caption); right: 204px; }
+.tick-100 { top: 43px; }
+.tick-50 { top: 149px; }
+.tick-0 { top: 265px; }
+.category-axis { position: absolute; left: 216px; top: 265px; color: var(--case-caption); }
+.chart-bars { position: absolute; left: 50px; bottom: 25px; display: flex; align-items: flex-end; gap: 15px; }
+.bar-group { position: relative; display: flex; align-items: flex-end; gap: 5px; }
+.bar-column { display: flex; flex-direction: column; align-items: center; width: 30px; }
+.bar { width: 20px; height: var(--bar-height); }
+.bar-label { position: absolute; top: 100%; left: 50%; padding-top: 5px; transform: translateX(-50%); white-space: nowrap; color: var(--case-caption); }
+.coverage-pie {
+  position: absolute; left: 30.15px; top: 59.81px; width: 180.251px; height: 180.251px;
+  border-radius: 50%;
+  background: conic-gradient(#a2b7fe calc((100 - var(--coverage)) * 1%), #3b40f2 0);
+}
+.chart-motion .bar { transform-origin: center bottom; }
+.chart-motion .bar-column > span { font-variant-numeric: tabular-nums; }
+.chart-motion .coverage-pie {
+  mask-image: conic-gradient(#000 calc(var(--chart-progress, 1) * 1turn), transparent 0);
+}
+/* Related projects: Figma 205:59107 / 174:40604. */
+.apaas-page:not(.dark-theme) .case-related .card:first-child { border-color: #c9cdd4; }
+.apaas-page.dark-theme .case-related .card { background: var(--case-bg); border-color: var(--case-border); }
+.apaas-page.dark-theme .case-related .card:first-child { border-color: #5f5f60; }
+.apaas-page.dark-theme .case-related .tag-group > span { color: var(--case-text); font-weight: 500; }
+.apaas-page.dark-theme .case-related .card-arrow { color: var(--case-text); }
+@media (max-width: 1200px) {
+  .business-grid, .results-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 979.98px) {
+  .apaas-page .plan-card ul { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apaas-page { scroll-behavior: auto; }
+  .chart-motion .coverage-pie { mask-image: none; }
+  .chart-motion .bar, .chart-motion .bar-column > span { transform: none !important; opacity: 1 !important; }
+}
+@media (max-width: 374.98px) {
+  .apaas-page .project-title-row h1 { width: 100%; }
+}

@@ -1,0 +1,30 @@
+/* Shared by standalone case images and images inside exploration dialogs. */
+.case-lightbox {
+  --preview-bg: var(--case-bg, #fff); --preview-text: var(--case-text, #1d2129);
+  --preview-border: var(--case-border, #e5e6eb); --preview-fill: var(--case-fill, #f7f8fa);
+  --preview-accent: var(--case-accent, #6279ff); --preview-caption: var(--case-caption, #86909c);
+  color-scheme: light;
+}
+body.dark-theme .case-lightbox {
+  --preview-bg: var(--case-bg, #17171a); --preview-text: var(--case-text, rgba(255,255,255,.9));
+  --preview-border: var(--case-border, #484849); --preview-fill: var(--case-fill, rgba(255,255,255,.04));
+  --preview-accent: var(--case-accent, #576bea); --preview-caption: var(--case-caption, rgba(255,255,255,.5));
+  color-scheme: dark;
+}
+.case-lightbox { width: 94vw; height: 92dvh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--preview-border); border-radius: 16px; background: var(--preview-bg); color: var(--preview-text); overflow: hidden; }
+.case-lightbox[open] { display: flex; flex-direction: column; }
+.case-lightbox::backdrop { background: rgba(0,0,0,.8); }
+.lightbox-toolbar { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 6px 8px; border-bottom: 1px solid var(--preview-border); }
+.lightbox-toolbar button { min-width: 36px; height: 40px; padding: 0 8px; border: 1px solid var(--preview-border); border-radius: 8px; background: var(--preview-fill); color: var(--preview-text); cursor: pointer; font-size: 14px; }
+.lightbox-toolbar button:disabled { opacity: .35; cursor: default; }
+.lightbox-toolbar button[aria-pressed="true"] { border-color: var(--preview-accent); color: var(--preview-accent); }
+.lightbox-toolbar .lightbox-close { display: grid; place-items: center; flex: 0 0 40px; width: 40px; min-width: 40px; height: 40px; margin-left: auto; padding: 0; }
+.lightbox-toolbar .lightbox-close > svg { display: block; width: 20px; height: 20px; pointer-events: none; }
+.lightbox-toolbar .lightbox-close > svg path { fill: currentColor; }
+.lightbox-scale { min-width: 42px; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.lightbox-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; overscroll-behavior: contain; user-select: none; }
+.lightbox-viewport img { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; transform-origin: center; pointer-events: none; }
+.lightbox-viewport.can-pan { cursor: grab; }
+.lightbox-viewport.is-dragging { cursor: grabbing; }
+.lightbox-hint { flex: 0 0 auto; margin: 0; padding: 8px; color: var(--preview-caption); text-align: center; font-size: 12px; line-height: 18px; }
+.lightbox-toolbar button:focus-visible, .lightbox-viewport:focus-visible { outline: 2px solid var(--preview-accent); outline-offset: -2px; }
